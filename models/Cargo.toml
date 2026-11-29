@@ -15,5 +15,5 @@ sea-orm = { workspace = true, features = [
   "macros",
 ] }
 validator = { workspace = true, features = ["derive"] }
-utoipa = { workspace = true, features = ["uuid"] }
+utoipa = { workspace = true, features = ["macros", "uuid"] }
 uuid = { version = "1", features = ["serde"] }
