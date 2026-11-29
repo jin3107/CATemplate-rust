@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-axum = { workspace = true, features = ["macros", "query"] }
+axum = { workspace = true, features = ["json", "macros", "query", "tokio"] }
 serde = { workspace = true }
 tower = { workspace = true }
 tracing = { workspace = true }
