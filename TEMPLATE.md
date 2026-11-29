@@ -12,7 +12,7 @@ cargo install cargo-generate --locked
 ## Create a project
 
 ```bash
-cargo generate --git https://github.com/jin3107/clean-axum.git --branch template --name my-app
+cargo generate --git https://github.com/jin3107/CATemplate-rust.git --branch template --name my-app
 ```
 
 You are asked for the roles and the PostgreSQL host, port, user and database name. Answer on the
@@ -29,7 +29,7 @@ Add to `cargo-generate.toml` in your `CARGO_HOME` folder:
 
 ```toml
 [favorites.catemplate-rust]
-git = "https://github.com/jin3107/clean-axum.git"
+git = "https://github.com/jin3107/CATemplate-rust.git"
 branch = "template"
 ```
 

@@ -148,6 +148,6 @@ plus a line in `distribute.sql`.
 
 ## Credits
 
-Generated from [jin3107/clean-axum](https://github.com/jin3107/clean-axum), a fork
+Generated from [jin3107/CATemplate-rust](https://github.com/jin3107/CATemplate-rust), a fork
 of [kigawas/clean-axum](https://github.com/kigawas/clean-axum) (MIT). Keep
 `third-party/clean-axum-LICENSE`.
