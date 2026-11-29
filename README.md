@@ -97,6 +97,45 @@ press **Authorize** and paste `access_token`.
 new one, and send only one refresh request at a time. `POST /auth/logout` ends
 the session.
 
+## Sample resource
+
+`blog` shows how one resource passes through every layer. Copy it when you add
+your own.
+
+| Request | Effect |
+|---|---|
+| `GET /blogs` | blogs of the caller's tenant; `?title=` filters by part of the title |
+| `POST /blogs` | create from `title` and `content`, 2 to 255 characters each |
+
+Both need an access token.
+
+## Migrations
+
+Migrations live in `migration/src`. Install the SeaORM command line tool once:
+
+```bash
+cargo install sea-orm-cli --version "~1.1" --locked
+```
+
+Run the commands in the project folder. They read `DATABASE_URL` from `.env`.
+
+| Command | Effect |
+|---|---|
+| `sea-orm-cli migrate generate create_note` | add a migration file and register it in `migration/src/lib.rs` |
+| `sea-orm-cli migrate status` | list applied and pending migrations |
+| `sea-orm-cli migrate up` | apply pending migrations |
+| `sea-orm-cli migrate down` | roll back the last one |
+| `sea-orm-cli migrate fresh` | drop **all tables** and apply every migration again |
+
+- A generated file is a skeleton: replace both `todo!()` calls with your own `up`
+  and `down` before running the app or `up`.
+- Nothing is generated from the entities. Write the entity in
+  `models/src/domains` yourself.
+- `status`, `up`, `down` and `fresh` need an existing database. `cargo run` creates
+  it on first start.
+- To remove a migration that was never applied, delete its file and its two lines
+  in `migration/src/lib.rs`.
+
 ## Roles
 
 `admin`{% assign names = roles | split: "," | uniq %}{% for name in names %}{% if name != "admin" %}, `{{ name }}`{% endif %}{% endfor %}.
@@ -107,6 +146,10 @@ at least one role besides `admin` is needed by the tests.
 
 | Variable | Meaning |
 |---|---|
+| `HOST`, `PORT` | address the API listens on |
+| `DATABASE_URL` | PostgreSQL connection string; percent-encode special characters in the password |
+| `JWT_SECRET` | signing key, at least 32 characters; `scripts/new-env` generates it |
+| `PREFORK` | `1` starts one process per core; Linux only, needs `--features prefork` |
 | `APP_ENV` | API docs are served only for `development` |
 | `OPEN_DOCS` | `1` opens Swagger UI in the default browser at startup; set `0` to turn it off |
 | `CORS_ORIGINS` | browser origins allowed to call the API, comma separated |
