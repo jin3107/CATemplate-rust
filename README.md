@@ -40,7 +40,7 @@ cargo install cargo-generate --locked
 Generate a project:
 
 ```bash
-cargo generate --git https://github.com/jin3107/clean-axum.git --branch template --name my-app
+cargo generate --git https://github.com/jin3107/CATemplate-rust.git --branch template --name my-app
 ```
 
 To shorten the command, add this to `cargo-generate.toml` in your `CARGO_HOME`
@@ -49,7 +49,7 @@ folder (by default `~/.cargo`):
 ```toml
 [favorites.catemplate-rust]
 description = "Axum API + React client, PostgreSQL"
-git = "https://github.com/jin3107/clean-axum.git"
+git = "https://github.com/jin3107/CATemplate-rust.git"
 branch = "template"
 ```
 
