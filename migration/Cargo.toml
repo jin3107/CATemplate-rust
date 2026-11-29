@@ -9,9 +9,8 @@ name = "migration"
 path = "src/lib.rs"
 
 [dependencies]
-models = { path = "../models" }
-
 async-std = { version = "1.13.1", features = ["attributes", "tokio1"] }
 sea-orm-migration = { version = "1.1.12", features = [
+    "runtime-tokio-rustls",
     "sqlx-postgres",
 ] }
