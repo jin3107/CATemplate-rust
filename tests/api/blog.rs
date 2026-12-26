@@ -21,3 +21,25 @@ async fn author_comes_from_the_token() {
     assert_eq!(status, 200);
     assert_eq!(list["blogs"], json!([created]));
 }
+
+#[tokio::test]
+async fn list_is_paginated() {
+    let app = app().await;
+    let admin = register(&app, &unique("clinic")).await;
+    for title in ["one", "two", "three"] {
+        let body = json!({"title": title, "content": "test"});
+        let (status, _) = call(&app, "POST", "/blogs", Some(token(&admin)), Some(body)).await;
+        assert_eq!(status, 201);
+    }
+
+    let url = "/blogs?page=2&per_page=2";
+    let (status, list) = call(&app, "GET", url, Some(token(&admin)), None).await;
+    assert_eq!(status, 200, "{list}");
+    assert_eq!(list["blogs"].as_array().unwrap().len(), 1);
+    assert_eq!(list["total"], 3);
+
+    for url in ["/blogs?page=0", "/blogs?per_page=101"] {
+        let (status, _) = call(&app, "GET", url, Some(token(&admin)), None).await;
+        assert_eq!(status, 422, "{url}");
+    }
+}
