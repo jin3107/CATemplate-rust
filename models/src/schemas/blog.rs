@@ -28,12 +28,7 @@ impl From<blog::Model> for BlogSchema {
 #[derive(Serialize, ToSchema)]
 pub struct BlogListSchema {
     pub blogs: Vec<BlogSchema>,
-}
-
-impl From<Vec<blog::Model>> for BlogListSchema {
-    fn from(blogs: Vec<blog::Model>) -> Self {
-        Self {
-            blogs: blogs.into_iter().map(BlogSchema::from).collect(),
-        }
-    }
+    pub total: u64,
+    pub page: u64,
+    pub per_page: u64,
 }

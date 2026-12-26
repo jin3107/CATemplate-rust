@@ -1,11 +1,17 @@
 name: CI
 
+# Pull requests only, to stay within the included Actions minutes
 on:
-  push:
-    branches: [main]
-
   pull_request:
-    branches: [main]
+    branches: [main, master, dev]
+    paths-ignore: ["**.md"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
