@@ -1,10 +1,4 @@
-use axum::{
-    extract::{Query, State},
-    http::StatusCode,
-    response::IntoResponse,
-    routing::get,
-    Router,
-};
+use axum::{extract::State, http::StatusCode, response::IntoResponse, routing::get, Router};
 
 use app::persistence::blog::{create_blog, search_blogs};
 use app::state::AppState;
@@ -13,7 +7,7 @@ use models::queries::blog::BlogQuery;
 use models::schemas::blog::{BlogListSchema, BlogSchema};
 
 use crate::error::ApiError;
-use crate::extractor::{AuthUser, Json, Valid};
+use crate::extractor::{AuthUser, Json, Query, Valid};
 use crate::models::{ApiErrorResponse, ParamsErrorResponse};
 
 #[utoipa::path(
@@ -49,16 +43,22 @@ async fn blogs_post(
     responses(
         (status = 200, description = "List blogs of the caller's tenant", body = BlogListSchema),
         (status = 401, description = "Missing or invalid token", body = ApiErrorResponse),
+        (status = 422, description = "Validation error", body = ParamsErrorResponse),
         (status = 500, description = "Internal server error", body = ApiErrorResponse),
     )
 )]
 async fn blogs_get(
     State(state): State<AppState>,
     auth: AuthUser,
-    Query(query): Query<BlogQuery>,
+    Valid(Query(query)): Valid<Query<BlogQuery>>,
 ) -> Result<impl IntoResponse, ApiError> {
-    let blogs = search_blogs(&state.conn, auth.tenant_id, query).await?;
-    Ok(Json(BlogListSchema::from(blogs)))
+    let (blogs, total) = search_blogs(&state.conn, auth.tenant_id, &query).await?;
+    Ok(Json(BlogListSchema {
+        blogs: blogs.into_iter().map(BlogSchema::from).collect(),
+        total,
+        page: query.page(),
+        per_page: query.per_page(),
+    }))
 }
 
 pub fn create_blog_router() -> Router<AppState> {
